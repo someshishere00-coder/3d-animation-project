@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My First Animation</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: #050510;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.container { text-align: center; }
+
+h1 {
+  font-size: clamp(32px, 8vw, 65px);
+  letter-spacing: 5px;
+  animation: glow 3s infinite alternate;
+}
+
+p {
+  color: #aaa;
+  margin-top: 18px;
+  letter-spacing: 3px;
+}
+
+.orb {
+  width: 170px;
+  height: 170px;
+  margin: 40px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%,
+    #b8ffff, #00c8ff 25%, #3730a3 60%, #08051b);
+  box-shadow: 0 0 40px #00c8ff,
+              0 0 100px #4338ca;
+  animation: float 4s ease-in-out infinite,
+             rotate 8s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-25px) scale(1.08); }
+}
+
+@keyframes rotate {
+  to { filter: hue-rotate(360deg); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #00c8ff; }
+  to { text-shadow: 0 0 35px #00c8ff, 0 0 65px #4338ca; }
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>BEYOND LIMITS</h1>
+    <div class="orb"></div>
+    <p>IMAGINATION IN MOTION</p>
+  </div>
+</body>
+  </html>
+  
